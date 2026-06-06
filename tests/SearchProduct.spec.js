@@ -7,7 +7,7 @@ test("search Product & add to cart",async({page})=>{
     const searchButton= page.locator( '.search-box-button');
     const addToCart= page.getByRole("button",{name:'Add to cart'});
 
-   // await page.goto("https://demowebshop.tricentis.com/");
+    await page.goto("https://demowebshop.tricentis.com/");
     await searchBox.fill('fiction');
     await searchButton.click();
     await addToCart.click();

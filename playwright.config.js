@@ -27,6 +27,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     workers:1,
+    
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
@@ -36,9 +37,21 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+
+    {
+      name:"setup",
+      testMatch:/global.setup.js/,
+      teardown:'teardown'
+    },
+    {
+      name:"teardown",
+      testMatch:/global.teardown.js/
+    },
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      dependencies:['setup'],
+      
     },
 
     {
@@ -50,6 +63,7 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },
+    
 
     /* Test against mobile viewports. */
     // {
