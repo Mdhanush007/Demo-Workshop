@@ -38,7 +38,7 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
 
-    {
+    /*{
       name:"setup",
       testMatch:/global.setup.js/,
       teardown:'teardown'
@@ -46,10 +46,18 @@ export default defineConfig({
     {
       name:"teardown",
       testMatch:/global.teardown.js/
+    }*/
+
+    {
+      name:'setup',
+      testMatch:/auth.setup.js/
     },
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'],
+              storageState:'playwright/.auth/user.json',
+       },
+      
       dependencies:['setup'],
       
     },
